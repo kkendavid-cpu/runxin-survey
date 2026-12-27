@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潤薪建設客戶需求問卷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8f0,#1f1412);--card:light-dark(#ffffff,#2a1b18);--ink:light-dark(#2a1714,#f5ebe6);--mut:light-dark(#7a5f55,#c2a89e);--line:light-dark(#ecd9c6,#4a302a);--g:light-dark(#a8261a,#ff8a75);--gold:light-dark(#e2a62b,#f0bd4f);--on:light-dark(#c62f1e,#d8442f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<style>
+header{background:#de3522;color:#fff;padding:18px 0 22px}
+header .wrap{display:flex;gap:18px 28px;align-items:center;flex-wrap:wrap}
+header img{display:block;width:min(332px,100%);height:auto;border-radius:12px;flex:none}
+header .ht{flex:1 1 260px}
+:root{--hd:#de3522}
+header h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.1;font-weight:900}
+header p{margin:6px 0 0;color:#ffe9a8}
+.tabs[hidden]{display:none}.tabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #ffe9a8;background:transparent;color:#fff;cursor:pointer;font-weight:700}
+.tabs button[aria-selected=true]{background:#ffe9a8;color:#a8261a}
+</style>
+<header><div class="wrap">
+<img src="./logo.jpg" alt="潤薪禾美　禾香滿庭 美好成家　幸福相遇" width="330" height="273">
+<div class="ht">
+<h1>客戶需求問卷</h1>
+<p>潤薪建設｜接待中心來客登記 <span id="role"></span></p>
+<div class="tabs" role="tablist" id="tabs" hidden>
+<button id="tabForm" role="tab" aria-selected="true">填寫問卷</button>
+<button id="tabList" role="tab" aria-selected="false">客戶清單 <span id="cnt"></span></button>
+<button id="tabStat" role="tab" aria-selected="false">數據分析</button>
+</div>
+</div>
+</div></header>
+
+<style>
+main{padding:20px 0 60px}
+#status{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--mut);font-size:14px}
+#status.ok{border-color:light-dark(#2f7a3e,#7cc48d);color:light-dark(#2f7a3e,#7cc48d)}#status.err{border-color:#b3412f;color:#b3412f}
+form{display:grid;gap:14px}
+fieldset[hidden]{display:none}fieldset{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px 16px}
+legend{font-weight:700;padding:0 6px;font-size:17px}
+legend small{font-weight:400;color:var(--mut);font-size:13px;margin-left:6px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{min-height:110px;resize:vertical}
+.nm{display:grid;gap:4px;font-size:14px;color:var(--mut)}.nmrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.nmrow>input{flex:1 1 140px}.nmrow .chips{color:var(--ink);font-size:16px;flex-wrap:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:1.5px solid var(--line);border-radius:22px;background:var(--bg);user-select:none}
+.chips input:checked+span{background:var(--on);border-color:var(--on);color:#fff;font-weight:700}
+.chips input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.other{margin-top:10px;max-width:360px}
+.grade .chips span{min-width:56px;justify-content:center}
+.bar{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;padding:12px 0;background:linear-gradient(transparent,var(--bg) 30%)}
+.btn{min-height:48px;padding:0 24px;border-radius:24px;border:0;cursor:pointer;font-weight:700}
+.pri{background:var(--gold);color:#1d2a22;font-size:17px}
+.sec{background:var(--card);border:1.5px solid var(--line)}
+.req{color:#b3412f}
+</style>
+<main><div class="wrap">
+<p id="status">連線中…</p>
+
+<section id="viewForm">
+<form id="f" novalidate>
+<fieldset>
+<legend>基本資料</legend>
+<div class="row2">
+<label class="f">建案<select id="proj"><option>水林埔尾段（潤薪大城）</option><option>斗南大東段（潤薪大城2）</option><option selected>水林王厝段（潤薪禾美）</option><option>水林燦林段</option><option>其他</option></select></label>
+<label class="f">日期<input type="date" id="date"></label>
+<label class="f">接待人員<input type="text" id="staff" list="staffList" autocomplete="off"><datalist id="staffList"><option value="謝延浩"><option value="黃政詠"><option value="薛碧貞"></datalist></label>
+<div class="f nm"><label for="name">客戶姓名 <span class="req">*</span></label><div class="nmrow"><input type="text" id="name" placeholder="例如：王、王大明"><div class="chips"><label><input type="radio" name="ttl" id="ttl_0" value="先生"><span>先生</span></label><label><input type="radio" name="ttl" id="ttl_1" value="小姐"><span>小姐</span></label></div></div></div>
+<label class="f">電話<input type="tel" id="phone" inputmode="tel"></label>
+<label class="f">LINE ID<input type="text" id="line"></label>
+</div>
+<div id="liveBox" style="margin-top:14px"></div>
+<label class="f" style="margin-top:12px">地址<input type="text" id="addr"></label>
+</fieldset>
+<div id="groups"></div>
+<style>
+.cw{border:2px solid var(--gold);background:light-dark(#fff3e4,#2f1d19);border-radius:18px;padding:20px 18px 18px}
+.cw .tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--on);border-radius:12px;padding:2px 10px}
+.cw h2{margin:10px 0 4px;font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:900;color:var(--g)}
+.cw .sub{margin:0 0 14px;color:var(--mut);font-size:15px}
+.cw .sug{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.cw .sug span{font-size:14px;color:var(--mut);align-self:center;margin-right:2px}
+.cw .sug button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px dashed var(--gold);background:var(--card);color:var(--ink);cursor:pointer;font-size:15px}
+.cw .sug button.on{border-style:solid;background:var(--gold);color:#2a1714;font-weight:700}
+.cw #wish{min-height:150px;font-size:17px;background:var(--card);border-color:var(--gold)}
+.cw .nt{display:block;margin:16px 0 6px;font-size:15px;color:var(--ink);font-weight:500}
+.cw .nt small{color:var(--mut);font-weight:400;margin-left:6px}
+.cw #note{min-height:80px;background:var(--card)}
+</style>
+<fieldset class="cw">
+<legend class="tag">客戶填寫</legend>
+<h2><label for="wish">最希望房子幫您完成什麼事情？</label></h2>
+<p class="sub">寫下您心中理想的家，我們用心幫您實現。</p>
+<div class="sug" id="sug"><span>點選加入：</span></div>
+<textarea id="wish" placeholder="例如：讓孩子有自己的房間、和爸媽住近一點、有空間種花…"></textarea>
+<label class="nt" for="note">其他想詢問的問題或備註<small>選填</small></label>
+<textarea id="note" placeholder="例如：想了解貸款成數、交屋時間…"></textarea>
+</fieldset>
+<div class="bar">
+<button class="btn pri" type="submit" id="save">送出問卷</button>
+<button class="btn sec" type="button" id="clear">清空重填</button>
+</div>
+</form>
+</section>
+
+<style>
+#viewList[hidden],#viewForm[hidden]{display:none}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:1 1 220px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-bottom:16px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.sum b{display:block;font-size:14px;color:var(--mut);font-weight:500}
+.sum p{margin:4px 0 0;font-size:15px}
+.cards{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0;font-size:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.card h3 small{font-weight:400;color:var(--mut);font-size:14px}
+.tag{font-size:13px;padding:1px 9px;border-radius:10px;background:var(--gold);color:#1d2a22;font-weight:700}
+.card dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:2px 16px;margin:8px 0}
+.card dt{display:inline;color:var(--mut);font-size:14px}.card dd{display:inline;margin:0 0 0 6px}
+.card .n{white-space:pre-wrap;margin:6px 0 0;font-size:15px}
+.card .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.card .acts button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:transparent;cursor:pointer}
+.empty{color:var(--mut);padding:30px 0;text-align:center}
+.sn{display:grid;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.sn label{font-size:14px;color:var(--mut)}.sn small{margin-left:6px}.sn textarea{min-height:70px}.sn button{justify-self:start;min-height:40px;padding:0 16px;border-radius:20px;border:0;background:var(--on);color:#fff;font-weight:700;cursor:pointer}
+</style>
+<style>
+#viewStat[hidden]{display:none}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:12px 0 18px}
+.kpi div{background:var(--g);color:#fff;border-radius:14px;padding:12px 16px}
+:root .kpi div{background:var(--hd)}
+.kpi b{display:block;font-size:34px;line-height:1.1;font-weight:900;color:#ffe9a8}
+.kpi span{font-size:14px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:14px}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.ch h3{margin:0 0 4px;font-size:17px}.ch h3 small{font-weight:400;color:var(--mut);font-size:13px;margin-left:6px}
+.br{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px;margin-top:6px}
+.br i{display:block;height:16px;border-radius:8px;background:var(--gold)}
+.br em{font-style:normal;text-align:right;color:var(--mut)}
+.br.un i{background:var(--line)}
+.sf{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.sf label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+</style>
+<section id="viewStat" hidden>
+<div class="sf">
+<label>建案<select id="sp"><option value="">全部建案</option></select></label>
+<label>從<input type="date" id="sd"></label>
+<label>到<input type="date" id="se"></label>
+<button class="btn sec" type="button" id="sclr">清除篩選</button>
+</div>
+<div class="kpi" id="kpi"></div>
+<div class="charts" id="charts"></div>
+</section>
+<section id="viewList" hidden>
+<div class="tools">
+<input type="text" id="q" placeholder="搜尋姓名、電話、備註…">
+<select id="fp" style="width:auto"><option value="">全部建案</option></select>
+<button class="btn sec" type="button" id="copy">複製成表格</button>
+</div>
+<div class="sum" id="sum"></div>
+<div class="cards" id="cards"></div>
+</section>
+</div></main>
+
+<style>
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:9}
+#dlg.on{display:grid}
+#dlg div{background:var(--card);border-radius:16px;padding:20px;max-width:380px;width:100%}
+#dlg p{margin:0 0 16px}
+#dlg .b{display:flex;gap:10px;justify-content:flex-end}
+</style>
+<div id="dlg" role="dialog" aria-modal="true"><div><p id="dlgMsg"></p><div class="b"><button class="btn sec" id="dlgNo" type="button">取消</button><button class="btn pri" id="dlgYes" type="button">確定</button></div></div></div>
+
+<script>
+{
+const AREAS=['水林','北港','口湖','元長','四湖','斗南','虎尾','土庫','褒忠','大埤','斗六','莿桐','西螺','麥寮','崙背','林內','大林'];
+const G=[
+ {k:'area',t:'看房區域',m:1,o:AREAS,other:1},
+ {k:'live',t:'居住區域',m:0,o:AREAS,other:1,basic:1},
+ {k:'room',t:'格局',m:0,o:['2房','3房','4房以上']},
+ {k:'budget',t:'購買預算',m:0,o:['800萬以下','800萬-900萬','900萬-1000萬','1000萬-1100萬','1100萬-1200萬','1200萬以上']},
+ {k:'motive',t:'購屋動機',m:1,o:['首購','換屋','投資','置產','替子女購屋','回老家'],other:1},
+ {k:'job',t:'行業',m:0,o:['自營商','服務業','金融業','科技業','傳產業','軍公教','農業','醫療','退休','家管'],other:1},
+ {k:'age',t:'年齡',m:0,o:['25以下','26-30','31-35','36-40','41-45','46-50','51-55','56-60','61-65','65以上']},
+ {k:'media',t:'媒體來源',m:1,o:['路過','591','FaceBook','IG','YouTube','戶外看板','路邊旗幟','傳單','親友介紹','活動'],other:1},
+ {k:'factor',t:'考量因素',m:1,o:['價格','地段','生活機能','建材','環境景觀','營造工程','品牌信譽','公園','車庫','樓層'],other:1},
+ {k:'grade',t:'客戶等級',m:0,o:['A','B','C'],hint:'管理者填寫｜A 很有意願・B 參考中・C 先留資料',adm:1}
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fsH=g=>`<fieldset class="${g.k=='grade'?'grade':''}"${g.adm?' id="fs_'+g.k+'" hidden':''}><legend>${g.t}<small>${g.m?'可複選':'單選'}${g.hint?'｜'+g.hint:''}</small></legend><div class="chips">${g.o.map((o,i)=>`<label><input type="${g.m?'checkbox':'radio'}" name="${g.k}" id="${g.k}_${i}" value="${o}"><span>${o}</span></label>`).join('')}</div>${g.other?`<input type="text" class="other" id="${g.k}_o" placeholder="其他：">`:''}</fieldset>`;
+$('groups').innerHTML=G.filter(g=>!g.basic).map(fsH).join('');
+$('liveBox').innerHTML=G.filter(g=>g.basic).map(g=>`<div class="nm"><span>${g.t}<small style="margin-left:6px">單選</small></span><div class="chips" style="color:var(--ink);font-size:16px">${g.o.map((o,i)=>`<label><input type="radio" name="${g.k}" id="${g.k}_${i}" value="${o}"><span>${o}</span></label>`).join('')}</div><input type="text" class="other" id="${g.k}_o" placeholder="其他：" style="margin-top:8px"></div>`).join('');
+$('date').value=today();
+/* wish suggestions */
+{const W=['孩子有自己的房間','孝親同住','有停車位','在家工作空間','種花種菜','養寵物','離上班近','退休享受生活'];
+ $('sug').insertAdjacentHTML('beforeend',W.map(w=>`<button type="button">${w}</button>`).join(''));
+ const sync=()=>{const v=$('wish').value;$('sug').querySelectorAll('button').forEach(b=>b.classList.toggle('on',v.includes(b.textContent)))};
+ $('sug').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.textContent,w=$('wish');let v=w.value.trim();
+  if(v.includes(t))v=v.split(t).join('').replace(/、{2,}/g,'、').replace(/^、|、$/g,'');else v=v?v+'、'+t:t;
+  w.value=v;w.dispatchEvent(new Event('input',{bubbles:true}));sync()});
+ $('wish').addEventListener('input',sync);$('f').addEventListener('reset',()=>setTimeout(sync,0));window.__syncWish=sync}
+
+/* radio: tap again to unselect */
+document.querySelectorAll('input[type=radio]').forEach(r=>{r.addEventListener('pointerdown',()=>{r.dataset.was=r.checked?'1':''});r.addEventListener('click',()=>{if(r.dataset.was){r.checked=false;r.dataset.was=''}})});
+const st=$('status');
+const say=(t,c)=>{st.textContent=t;st.className=c||''};
+let ok=false,rows=[],editing=null,admin=false,KEY='';
+const API_URL="https://script.google.com/macros/s/AKfycbyfZeapDcf0IAxuRyWBPVtjxE5i-4yvI78AxGlNQ8k3N4kdGH6RPUccgZh0k4TDOsx6gg/exec";
+const api=(fn,...a)=>fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn,key:KEY,a:a[0],b:a[1]})}).then(async r=>{const t=await r.text();let j;try{j=JSON.parse(t)}catch{throw new Error("伺服器回應異常（HTTP "+r.status+"）")}if(!j.ok)throw new Error(j.error||"執行失敗");return j.data});
+function collect(){
+ const r={proj:$('proj').value,date:$('date').value,staff:$('staff').value.trim(),name:$('name').value.trim(),phone:$('phone').value.trim(),line:$('line').value.trim(),addr:$('addr').value.trim(),note:$('note').value.trim(),wish:$('wish').value.trim()};
+ {const t=document.querySelector('input[name=ttl]:checked');if(t&&r.name&&!/(先生|小姐)$/.test(r.name))r.name+=t.value}
+ G.forEach(g=>{if(g.adm&&!admin)return;const v=[...document.querySelectorAll(`input[name=${g.k}]:checked`)].map(e=>e.value);const o=$(g.k+'_o');if(o&&o.value.trim())v.push(o.value.trim());r[g.k]=v});
+ return r}
+function fill(r){
+ ['proj','date','staff','name','phone','line','addr','note','wish'].forEach(k=>$(k).value=r[k]||'');
+ setTimeout(()=>window.__syncWish?.(),0);
+ {const m=(r.name||'').match(/^(.+?)(先生|小姐)$/);document.querySelectorAll('input[name=ttl]').forEach(e=>e.checked=!!m&&e.value==m[2]);if(m)$('name').value=m[1]}
+ G.forEach(g=>{const v=r[g.k]||[];document.querySelectorAll(`input[name=${g.k}]`).forEach(e=>e.checked=v.includes(e.value));const o=$(g.k+'_o');if(o)o.value=v.filter(x=>!g.o.includes(x)).join('、')})}
+function reset(){$('f').reset();$('date').value=today();editing=null;$('save').textContent='送出問卷'}
+$('clear').onclick=reset;
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();const r=collect();
+ if(!r.name){say('請先填客戶姓名。','err');$('name').focus();return}
+ if(!ok){say('還沒連上伺服器，資料還在表單上，請稍後再送出。','err');return}
+ $('save').disabled=true;
+ try{
+  {const old=editing&&rows.find(x=>x.key==editing);r.snote=old?.snote||''}
+  await api('save',r,editing||'');
+  if(admin)await load();
+  say(`已${editing?'更新':'送出'}：${r.name}（${r.date}）`+(admin?'':'，謝謝！可以繼續填下一位。'),'ok');reset();scrollTo({top:0,behavior:'smooth'});
+ }catch(err){say('存檔失敗，資料還在表單上：'+(err?.message||err),'err')}
+ $('save').disabled=false});
+/* tabs */
+const V={Form:'viewForm',List:'viewList',Stat:'viewStat'};
+function tab(x){if(x===true)x='List';if(x===false)x='Form';for(const k in V){$(V[k]).hidden=k!=x;$('tab'+k).setAttribute('aria-selected',k==x)}if(x=='Stat')stats()}
+$('tabForm').onclick=()=>tab('Form');$('tabList').onclick=()=>tab('List');$('tabStat').onclick=()=>tab('Stat');
+/* list */
+function filtered(){const q=$('q').value.trim().toLowerCase(),p=$('fp').value;return rows.filter(r=>(!p||r.proj==p)&&(!q||JSON.stringify(r).toLowerCase().includes(q)))}
+const J=a=>(a||[]).join('、');
+function top(list,k){const c={};list.forEach(r=>(r[k]||[]).forEach(v=>c[v]=(c[v]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([v,n])=>`${esc(v)} ${n}`).join('、')||'—'}
+const drafts={};let held=false;
+function render(){
+ if(document.activeElement?.matches?.('#cards textarea')){held=true;$('cnt').textContent=rows.length?`(${rows.length})`:'';return}held=false;
+ $('cnt').textContent=rows.length?`(${rows.length})`:'';
+ const ps=[...new Set(rows.map(r=>r.proj))];const cur=$('fp').value;
+ $('fp').innerHTML='<option value="">全部建案</option>'+ps.map(p=>`<option ${p==cur?'selected':''}>${esc(p)}</option>`).join('');
+ const L=filtered();
+ $('sum').innerHTML=L.length?[['份數',L.length],['格局',top(L,'room')],['預算',top(L,'budget')],['考量因素',top(L,'factor')],['媒體來源',top(L,'media')],['看房區域',top(L,'area')],['居住區域',top(L,'live')]].map(([t,v])=>`<div><b>${t}</b><p>${v}</p></div>`).join(''):'';
+ $('cards').innerHTML=L.length?L.map(r=>`<article class="card"><h3>${esc(r.name)}${(r.grade||[]).length?`<span class="tag">${esc(J(r.grade))}</span>`:''}<small>${esc(r.date)}｜${esc(r.proj)}｜接待：${esc(r.staff||'—')}</small></h3><dl>${[['電話',r.phone],['LINE',r.line],['居住區域',J(r.live)],['地址',r.addr],['看房區域',J(r.area)],['格局',J(r.room)],['預算',J(r.budget)],['動機',J(r.motive)],['行業',J(r.job)],['年齡',J(r.age)],['媒體',J(r.media)],['考量',J(r.factor)]].filter(x=>x[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${r.wish?`<p class="n"><b>希望房子幫忙：</b>${esc(r.wish)}</p>`:''}${r.note?`<p class="n"><b>客戶備註：</b>${esc(r.note)}</p>`:''}<div class="sn"><label for="sn_${esc(r.key)}">銷售人員備註<small>送出後可隨時補填</small></label><textarea id="sn_${esc(r.key)}" data-sn="${esc(r.key)}" placeholder="家庭成員、喜歡的戶別、車位需求、下次約看時間等">${esc(drafts[r.key]??r.snote??'')}</textarea><button type="button" data-ss="${esc(r.key)}">儲存備註</button></div><div class="acts"><span style="align-self:center;color:var(--mut);font-size:14px">等級</span>${['A','B','C'].map(x=>`<button data-g="${x}" data-k="${esc(r.key)}" ${(r.grade||[])[0]==x?'style="background:var(--gold);color:#1d2a22;border-color:var(--gold);font-weight:700"':''}>${x}</button>`).join('')}<button data-e="${esc(r.key)}">修改</button><button data-d="${esc(r.key)}">刪除</button></div></article>`).join(''):`<p class="empty">${rows.length?'沒有符合的客戶。':'還沒有填寫的問卷。'}</p>`}
+$('q').oninput=render;
+$('cards').addEventListener('input',e=>{const k=e.target.dataset?.sn;if(k)drafts[k]=e.target.value});
+$('cards').addEventListener('focusout',()=>setTimeout(()=>{if(held&&!document.activeElement?.matches?.('#cards textarea'))render()},0));$('fp').onchange=render;
+let pend=null;
+function ask(msg,fn){$('dlgMsg').textContent=msg;pend=fn;$('dlg').classList.add('on');$('dlgYes').focus()}
+$('dlgNo').onclick=()=>{$('dlg').classList.remove('on');pend=null};
+$('dlgYes').onclick=async()=>{$('dlg').classList.remove('on');const f=pend;pend=null;if(f)await f()};
+$('cards').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const r=rows.find(x=>x.key==(b.dataset.e||b.dataset.d||b.dataset.k||b.dataset.ss));if(!r)return;
+ if(b.dataset.ss){const v=($('sn_'+r.key)?.value||'').trim();b.disabled=true;api('snote',r.key,v).then(()=>{delete drafts[r.key];return load()}).then(()=>say(`已儲存 ${r.name} 的銷售人員備註`,'ok'),err=>say('儲存備註失敗：'+(err?.message||err),'err')).finally(()=>{b.disabled=false});return}
+ if(b.dataset.g){const g=(r.grade||[])[0]==b.dataset.g?[]:[b.dataset.g];api('grade',r.key,g).then(load).then(()=>say(`${r.name}：等級${g[0]?'設為 '+g[0]:'已清除'}`,'ok'),err=>say('設定等級失敗：'+(err?.message||err),'err'));return}
+ if(b.dataset.e){fill(r);editing=r.key;$('save').textContent='更新問卷';tab(false);say(`正在修改：${r.name}`);scrollTo({top:0})}
+ else ask(`確定刪除「${r.name}」這份問卷？刪除後無法復原。`,async()=>{try{await api('del',r.key);await load();say(`已刪除：${r.name}`,'ok')}catch(err){say('刪除失敗：'+(err?.message||err),'err')}})});
+$('copy').onclick=async()=>{
+ const L=filtered();const H=['日期','建案','接待人員','客戶姓名','電話','LINE ID','地址',...G.map(g=>g.t),'最希望房子幫忙完成的事','備註（客戶）','備註（銷售人員）'];
+ const tsv=[H,...L.map(r=>[r.date,r.proj,r.staff,r.name,r.phone,r.line,r.addr,...G.map(g=>J(r[g.k])),r.wish,r.note,r.snote])].map(a=>a.map(v=>String(v??'').replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n');
+ try{await navigator.clipboard.writeText(tsv);say(`已複製 ${L.length} 筆，可直接貼到 Excel。`,'ok')}catch{say('瀏覽器不允許複製，請改用電腦版再試一次。','err')}};
+
+/* stats */
+function stats(){
+ if($('viewStat').hidden)return;
+ const ps=[...new Set(rows.map(r=>r.proj))],cur=$('sp').value;
+ $('sp').innerHTML='<option value="">全部建案</option>'+ps.map(p=>`<option ${p==cur?'selected':''}>${esc(p)}</option>`).join('');
+ const p=$('sp').value,a=$('sd').value,b=$('se').value;
+ const L=rows.filter(r=>(!p||r.proj==p)&&(!a||(r.date||'')>=a)&&(!b||(r.date||'')<=b)),N=L.length;
+ const pc=n=>N?Math.round(n/N*100)+'%':'0%';
+ const cnt=(k,arr)=>{const c={};let un=0;L.forEach(r=>{const v=arr?arr(r):(r[k]||[]);if(!v.length)un++;v.forEach(x=>c[x]=(c[x]||0)+1)});return{c,un}};
+ const gA=cnt('grade').c.A||0;
+ const mon=new Set(L.map(r=>(r.date||'').slice(0,7)).filter(Boolean)).size;
+ $('kpi').innerHTML=[[N,'份問卷'],[gA,'A 級客戶（'+pc(gA)+'）'],[cnt('motive').c['首購']||0,'首購（'+pc(cnt('motive').c['首購']||0)+'）'],[mon?Math.round(N/mon*10)/10:0,'平均每月來客']].map(([v,t])=>`<div><b>${v}</b><span>${esc(t)}</span></div>`).join('');
+ const chart=(t,m,{c,un},order,unl='未填')=>{const keys=order?order.filter(k=>c[k]).concat(Object.keys(c).filter(k=>!order.includes(k))):Object.keys(c).sort((x,y)=>c[y]-c[x]);const mx=Math.max(1,...Object.values(c),un);
+  return `<div class="ch"><h3>${esc(t)}<small>${m?'可複選，比例＝選的人數÷總份數':'單選'}</small></h3>${keys.map(k=>`<div class="br"><span>${esc(k)}</span><i style="width:${c[k]/mx*100}%"></i><em>${c[k]}｜${pc(c[k])}</em></div>`).join('')}${un?`<div class="br un"><span>${unl}</span><i style="width:${un/mx*100}%"></i><em>${un}｜${pc(un)}</em></div>`:''}${!keys.length&&!un?'<p class="empty">沒有資料</p>':''}</div>`};
+ const months=cnt(null,r=>r.date?[r.date.slice(0,7)]:[]);
+ const ms=Object.keys(months.c).sort();
+ $('charts').innerHTML=(N?'':'<p class="empty">篩選範圍內沒有問卷。</p>')+
+  chart('每月來客數',0,months,ms)+
+  G.map(g=>chart(g.t,g.m,cnt(g.k),['room','budget','age','grade'].includes(g.k)?g.o:null,g.adm?'尚未評等':'未填')).join('')+
+  chart('接待人員',0,cnt(null,r=>r.staff?[r.staff]:[]))+
+  (p?'':chart('建案',0,cnt(null,r=>r.proj?[r.proj]:[])));
+}
+['sp','sd','se'].forEach(i=>$(i).addEventListener('input',stats));
+$('sclr').onclick=()=>{$('sp').value='';$('sd').value='';$('se').value='';stats()};
+/* server + role */
+async function load(){try{rows=(await api('list')).map(r=>({...r,key:r.id}));render();stats()}catch(e){say('讀取清單失敗：'+(e?.message||e),'err')}}
+(async()=>{
+ KEY=new URLSearchParams(window.location.search).get('key')||'';
+ try{admin=await api('role')}catch(e){say('連不上伺服器：'+(e?.message||e),'err');return}
+ ok=true;
+ $('role').textContent=admin?'｜身分：管理者':'';
+ if(!admin){say('請填寫客戶資料後按「送出問卷」，送出後只有管理者看得到。');return}
+ $('tabs').hidden=false;$('fs_grade').hidden=false;
+ const rf=document.createElement('button');rf.className='btn sec';rf.type='button';rf.textContent='重新整理';rf.onclick=async()=>{await load();say('已重新整理。','ok')};$('copy').after(rf);
+ await load();say('管理者模式：可看全部清單、數據分析、修改、刪除、匯出。');
+ setInterval(()=>{if(!document.hidden&&!editing)load()},60000);
+})();
+render();
+}
+</script>
+</body>
+</html>
